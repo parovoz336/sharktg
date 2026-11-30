@@ -97,7 +97,7 @@ class StartupArchive:
 def ask_gemini(idea_text):
     if not GEMINI_API_KEY:
         return 0, "Ошибка настройки","Не задан GEMINI_API_KEY на сервере"
-    clien = genai.Client(api_key=GEMINI_API_KEY)
+    client = genai.Client(api_key=GEMINI_API_KEY)
     prompt = (
         "Ты харизматичный венчурный инвестор из Астаны (В стиле Shark Tank)."
         "Студент предлагает тебе идею стартапа. Оцени ее с легким юмором, но конструктивно. \n"
