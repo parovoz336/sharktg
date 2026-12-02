@@ -6,10 +6,4 @@
 
 # Python
 __pycache__/
-*.py[cod]
-.venv/
-<<<<<<< HEAD
-venv/
-=======
-venv/
->>>>>>> 7defcfa (test AI)
+

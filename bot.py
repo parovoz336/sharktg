@@ -65,6 +65,28 @@ class StartupArchive:
             )
         return "\n".join(lines)
 
+    
+    def format_user_pitches(self,author_name):
+        my_list = []
+        for pitch in self.pitches:
+            if pitch.author == author_name:
+                my_list.append(pitch)
+        if len(my_list) == 0:
+            return f"У тебя пока нет оценненых идей {author_name}. Отправь первый стартап!"
+        sorted_my = bubble_sort_pitches(my_list)
+        best_score = sorted_my[0].score
+        lines = [
+            f"Мои стартапы ({author_name})",
+            f"Всего идей: {len(sorted_my)} : Личный рекорд: {best_score}/100\n"
+
+        ]
+        num = 1
+        for pitch in sorted_my:
+            lines.append(f"{num}) {pitch.score}/100 ({pitch.verdict}) - {pitch.idea}")
+            num += 1
+        return "\n".join(lines)
+        
+
     def format_stats(self):
         total = len(self.pitches)
         if total == 0:
@@ -183,7 +205,6 @@ def send_telegram_message(chat_id, text):
 
 
 archive = StartupArchive()
-
 
 @app.route("/webhook", methods=["POST"])
 def webhook():
