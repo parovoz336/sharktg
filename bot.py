@@ -4,7 +4,8 @@ import requests
 from flask import Flask, request
 from google import genai
 
-TELEGRAM_TOKEN = os.environ.get("TELEGRAM_TOKEN", "")
+
+TELEGRAM_TOKEN = os.environ.get("TELEGRAM_TOKEN", "9013185890:AAEzrpw8YHR87csDdUl1A4Oz-SMLlErKD98")
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "")
 
 GEMINI_MODEL = "gemini-3.5-flash-lite"
@@ -261,3 +262,4 @@ def webhook():
 # python bot.py
 if __name__ == "__main__":
     app.run(debug=True, port=5000)
+    
